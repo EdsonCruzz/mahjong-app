@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mahjong</string>
+    <string name="app_description">Mahjong Solitaire clássico com 144 peças, 12 tabuleiros e níveis Fácil, Intermediário e Avançado. Criado por Edson Cruz.</string>
+    <string name="app_author">Edson Cruz</string>
+</resources>

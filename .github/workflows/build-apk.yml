@@ -1,0 +1,27 @@
+# Mahjong — Criador: Edson Cruz
+# Compila o APK automaticamente a cada push e o disponibiliza como artefato.
+name: Build APK
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ferramentas Android
+        run: sudo apt-get update && sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
+      - name: Restaurar keystore (opcional, via secret KEYSTORE_BASE64)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then mkdir -p keystore && echo "$KEYSTORE_BASE64" | base64 -d > keystore/mahjong-release.jks; fi
+      - name: Compilar APK
+        env:
+          KS_PASS: ${{ secrets.KS_PASS || 'mahjong-edsoncruz' }}
+        run: ./build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mahjong-EdsonCruz-apk
+          path: release/Mahjong-EdsonCruz.apk

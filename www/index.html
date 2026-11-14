@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="author" content="Edson Cruz">
+  <meta name="creator" content="Edson Cruz">
+  <meta name="description" content="Mahjong Solitaire clássico com 144 peças tradicionais, 12 tabuleiros e 3 níveis de dificuldade (Fácil, Intermediário e Avançado). Criado por Edson Cruz.">
+  <meta name="theme-color" content="#0c3328">
+  <title>Mahjong — Edson Cruz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-jade">
+  <div id="app">
+
+    <!-- ============ TELA INICIAL ============ -->
+    <section id="screen-home" class="screen active">
+      <div class="home-wrap">
+        <div class="logo">
+          <div class="logo-tiles">
+            <span class="logo-tile t1"></span><span class="logo-tile t2"></span><span class="logo-tile t3"></span>
+          </div>
+          <h1>Mahjong</h1>
+          <div class="subtitle">麻將 · Solitaire Clássico</div>
+          <div class="byline">por <strong>Edson Cruz</strong></div>
+        </div>
+        <div class="menu">
+          <button class="btn btn-primary hidden" id="btn-continue"><span class="ico">▶</span> Continuar partida</button>
+          <button class="btn btn-primary" id="btn-play"><span class="ico">🀄</span> Jogar</button>
+          <button class="btn" id="btn-daily"><span class="ico">📅</span> Desafio diário</button>
+          <div class="menu-row">
+            <button class="btn btn-small" id="btn-howto">Como jogar</button>
+            <button class="btn btn-small" id="btn-stats">Estatísticas</button>
+          </div>
+          <div class="menu-row">
+            <button class="btn btn-small" id="btn-settings">Configurações</button>
+            <button class="btn btn-small" id="btn-about">Sobre</button>
+          </div>
+        </div>
+        <div class="footer">v<span class="app-version">1.0.0</span> · © Edson Cruz</div>
+      </div>
+    </section>
+
+    <!-- ============ SELEÇÃO DE NÍVEL ============ -->
+    <section id="screen-levels" class="screen">
+      <header class="topbar">
+        <button class="icon-btn" data-back aria-label="Voltar">‹</button>
+        <h2>Escolha o tabuleiro</h2>
+        <span class="spacer"></span>
+      </header>
+      <div class="tabs" id="level-tabs"></div>
+      <p class="level-desc" id="level-desc"></p>
+      <div class="cards" id="layout-cards"></div>
+    </section>
+
+    <!-- ============ JOGO ============ -->
+    <section id="screen-game" class="screen">
+      <div class="game-grid">
+        <div class="hud">
+          <button class="icon-btn" id="btn-menu" aria-label="Menu">☰</button>
+          <div class="hud-title">
+            <div id="hud-name">Tartaruga</div>
+            <div id="hud-level" class="badge">Fácil</div>
+          </div>
+          <div class="hud-stats">
+            <div class="stat"><span class="lbl">Tempo</span><span id="hud-time">0:00</span></div>
+            <div class="stat"><span class="lbl">Pontos</span><span id="hud-score">0</span></div>
+            <div class="stat"><span class="lbl">Peças</span><span id="hud-left">144</span></div>
+            <div class="stat"><span class="lbl">Jogadas</span><span id="hud-moves">0</span></div>
+          </div>
+        </div>
+        <div class="board-wrap" id="board-wrap">
+          <div class="board" id="board"></div>
+          <div class="pause-cover hidden" id="pause-cover"><div>⏸<br>Pausado<br><small>Toque para continuar</small></div></div>
+        </div>
+        <div class="toolbar">
+          <button class="tool" id="tool-undo"><span class="tico">↶</span><span class="tlbl">Desfazer</span><span class="cnt" id="cnt-undo"></span></button>
+          <button class="tool" id="tool-hint"><span class="tico">💡</span><span class="tlbl">Dica</span><span class="cnt" id="cnt-hint"></span></button>
+          <button class="tool" id="tool-shuffle"><span class="tico">🔀</span><span class="tlbl">Embaralhar</span><span class="cnt" id="cnt-shuffle"></span></button>
+          <button class="tool" id="tool-pause"><span class="tico">⏸</span><span class="tlbl">Pausa</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODAL ============ -->
+    <div class="modal-bg hidden" id="modal-bg">
+      <div class="modal" id="modal"></div>
+    </div>
+    <div class="toast hidden" id="toast"></div>
+    <div id="fx"></div>
+  </div>
+
+  <script src="js/tiles.js"></script>
+  <script src="js/layouts.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
