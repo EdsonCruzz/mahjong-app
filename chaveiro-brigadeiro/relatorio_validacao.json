@@ -1,0 +1,557 @@
+{
+ "arquivos": {
+  "stl": {
+   "file": "chaveiro_brigadeiro.stl",
+   "bytes": 28585084,
+   "header_starts_with_solid": false,
+   "triangles": 571700,
+   "size_consistent": true,
+   "watertight": true,
+   "winding": true,
+   "volume_mm3": 6785.247,
+   "bbox_mm": [
+    [
+     -15.577,
+     -25.7,
+     0.0
+    ],
+    [
+     15.727,
+     14.698,
+     15.727
+    ]
+   ],
+   "shells": 1,
+   "non_manifold_edges": 0,
+   "boundary_edges": 0,
+   "self_intersecting_faces": 0,
+   "admesh": [
+    "Number of facets                 : 571700               571700",
+    "Number of parts       :     1        Volume   :  6785.259766",
+    "Degenerate facets     :     0",
+    "Edges fixed           :     0",
+    "Facets removed        :     0",
+    "Facets added          :     0",
+    "Facets reversed       :     0",
+    "Backwards edges       :     0",
+    "Normals fixed         :     0"
+   ]
+  },
+  "threemf": {
+   "file": "chaveiro_brigadeiro.3mf",
+   "bytes": 13288242,
+   "zip_entries": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "3D/3dmodel.model",
+    "Metadata/thumbnail.png"
+   ],
+   "zip_crc_ok": true,
+   "lib3mf_strict_warnings": [],
+   "mesh_objects": [
+    {
+     "name": "Massa do brigadeiro",
+     "triangles": 270096,
+     "vertices": 135034,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 1
+    },
+    {
+     "name": "Granulado",
+     "triangles": 571380,
+     "vertices": 285444,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 2
+    },
+    {
+     "name": "Forminha e ponta abridora",
+     "triangles": 223394,
+     "vertices": 111709,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 3
+    }
+   ],
+   "base_materials": [
+    {
+     "name": "Massa do brigadeiro",
+     "color": "#6B3A22"
+    },
+    {
+     "name": "Granulado",
+     "color": "#2A1810"
+    },
+    {
+     "name": "Forminha e ponta abridora",
+     "color": "#C9A043"
+    }
+   ],
+   "build_items": [
+    {
+     "object": 5
+    }
+   ],
+   "has_thumbnail": true,
+   "parts_all_watertight_trimesh": true,
+   "parts_volume_sum_mm3": 6785.238,
+   "parts_vs_stl_volume_diff_mm3": -0.009
+  },
+  "glb": {
+   "file": "chaveiro_brigadeiro.glb",
+   "bytes": 3032284,
+   "meshes": 3,
+   "triangles": 109998,
+   "materials": [
+    "massa",
+    "granulado",
+    "forminha"
+   ],
+   "extent_m": [
+    0.0313,
+    0.01573,
+    0.0404
+   ]
+  },
+  "usdz": {
+   "file": "chaveiro_brigadeiro.usdz",
+   "bytes": 2102333,
+   "meshes": 3,
+   "triangles": 109998,
+   "up_axis": "Y",
+   "meters_per_unit": 0.01,
+   "size_units": [
+    3.13,
+    1.573,
+    4.04
+   ]
+  }
+ },
+ "medidas": {
+  "size_mm": [
+   31.3,
+   40.4,
+   15.73
+  ],
+  "volume_mm3": 6785.2,
+  "mass_g_solid_pla": 8.4,
+  "tongue_profile": [
+   {
+    "from_tip_mm": 0.3,
+    "thickness_mm": 0.86,
+    "design_mm": 0.86,
+    "width_mm": 3.229
+   },
+   {
+    "from_tip_mm": 0.6,
+    "thickness_mm": 0.92,
+    "design_mm": 0.92,
+    "width_mm": 4.489
+   },
+   {
+    "from_tip_mm": 1.0,
+    "thickness_mm": 1.0,
+    "design_mm": 1.0,
+    "width_mm": 5.656
+   },
+   {
+    "from_tip_mm": 2.0,
+    "thickness_mm": 1.2,
+    "design_mm": 1.2,
+    "width_mm": 7.483
+   },
+   {
+    "from_tip_mm": 3.0,
+    "thickness_mm": 1.4,
+    "design_mm": 1.4,
+    "width_mm": 8.485
+   },
+   {
+    "from_tip_mm": 5.0,
+    "thickness_mm": 1.8,
+    "design_mm": 1.8,
+    "width_mm": 9.422
+   },
+   {
+    "from_tip_mm": 8.0,
+    "thickness_mm": 2.4,
+    "design_mm": 2.4,
+    "width_mm": 10.714
+   },
+   {
+    "from_tip_mm": 10.0,
+    "thickness_mm": 2.8,
+    "design_mm": 2.8,
+    "width_mm": 11.575
+   },
+   {
+    "from_tip_mm": 12.0,
+    "thickness_mm": 3.746,
+    "design_mm": 3.2,
+    "width_mm": 13.533
+   }
+  ],
+  "tongue_tip_y_mm": -25.7,
+  "tongue_length_from_cup_mm": 13.0,
+  "hole": {
+   "z0.05": {
+    "diameter_mm": 5.8,
+    "wall_to_top_mm": 3.248
+   },
+   "z0.3": {
+    "diameter_mm": 5.3,
+    "wall_to_top_mm": 3.5
+   },
+   "z1.0": {
+    "diameter_mm": 5.0,
+    "wall_to_top_mm": 3.652
+   },
+   "z3.0": {
+    "diameter_mm": 5.0,
+    "wall_to_top_mm": 3.394
+   },
+   "z6.0": {
+    "diameter_mm": 5.0,
+    "wall_to_top_mm": 2.218
+   }
+  },
+  "overhang_area_mm2_over_45deg": 12.95,
+  "overhang_max_z_extent_mm_over_45deg": 13.66,
+  "overhang_area_mm2_over_60deg": 2.69,
+  "overhang_max_z_extent_mm_over_60deg": 13.52,
+  "bed_area_mm2": 768.2
+ },
+ "fatiamento_prusaslicer": {
+  "prusaslicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+  "settings": "bico 0,4 mm, camadas 0,2 mm, 3 perímetros, 5 topo / 4 base, gyroid 20 %, PETG, sem suporte",
+  "exit_code": 0,
+  "slicer_output_tail": [
+   "65 => Searching support spots",
+   "69 => Alert if supports needed",
+   "89 => Calculating overhanging perimeters",
+   "88 => Generating skirt and brim",
+   "90 => Exporting G-code to /tmp/claude-0/s/560772599935/scratchpad/brig/slice/teste_0.4mm.gcode",
+   "Slicing result exported to /tmp/claude-0/s/560772599935/scratchpad/brig/slice/teste_0.4mm.gcode"
+  ],
+  "filament used [mm]": "1502.05",
+  "filament used [cm3]": "3.61",
+  "estimated printing time (normal mode)": "31m 7s",
+  "arc_moves": 0,
+  "extrusion_types": [
+   "External perimeter",
+   "Internal infill",
+   "Overhang perimeter",
+   "Perimeter",
+   "Skirt/Brim",
+   "Solid infill",
+   "Top solid infill"
+  ],
+  "support_material_extruded": false,
+  "layers": 78,
+  "top_layer_z_mm": 15.6,
+  "band_mm": 0.9,
+  "band_coverage_min": 0.9407,
+  "band_coverage_mean": 0.9854,
+  "worst_layers": [
+   {
+    "z_mm": 15.6,
+    "band_mm2": 1.09,
+    "coverage": 0.9407,
+    "missed_mm2": 0
+   },
+   {
+    "z_mm": 15.4,
+    "band_mm2": 3.05,
+    "coverage": 0.9471,
+    "missed_mm2": 0
+   },
+   {
+    "z_mm": 15.2,
+    "band_mm2": 6.39,
+    "coverage": 0.954,
+    "missed_mm2": 0
+   },
+   {
+    "z_mm": 14.6,
+    "band_mm2": 37.01,
+    "coverage": 0.9596,
+    "missed_mm2": 0.709
+   },
+   {
+    "z_mm": 15.0,
+    "band_mm2": 11.97,
+    "coverage": 0.9603,
+    "missed_mm2": 0.039
+   }
+  ],
+  "missed_blobs_over_0.02mm2": 87,
+  "missed_area_total_mm2": 5.817,
+  "largest_missed_blobs": [
+   {
+    "z_mm": 14.6,
+    "area_mm2": 0.476,
+    "x": 3.52,
+    "y": 0.95,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 9.2,
+    "area_mm2": 0.383,
+    "x": -10.18,
+    "y": 5.15,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 10.8,
+    "area_mm2": 0.281,
+    "x": -8.49,
+    "y": 5.56,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 13.8,
+    "area_mm2": 0.281,
+    "x": -6.12,
+    "y": -0.65,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 14.2,
+    "area_mm2": 0.26,
+    "x": -1.8,
+    "y": 3.88,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 10.4,
+    "area_mm2": 0.249,
+    "x": -8.73,
+    "y": 1.54,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 13.6,
+    "area_mm2": 0.204,
+    "x": 5.24,
+    "y": 1.62,
+    "where": "corpo"
+   },
+   {
+    "z_mm": 10.2,
+    "area_mm2": 0.16,
+    "x": -10.28,
+    "y": 2.94,
+    "where": "corpo"
+   }
+  ],
+  "opener_tip": [
+   {
+    "z_mm": 0.2,
+    "model_tip_y": -25.7,
+    "extruded_tip_y": -25.702,
+    "gap_mm": -0.002,
+    "tongue_tip_coverage": 0.992
+   },
+   {
+    "z_mm": 0.4,
+    "model_tip_y": -25.7,
+    "extruded_tip_y": -25.702,
+    "gap_mm": -0.002,
+    "tongue_tip_coverage": 0.9897
+   },
+   {
+    "z_mm": 0.6,
+    "model_tip_y": -25.7,
+    "extruded_tip_y": -25.7,
+    "gap_mm": -0.0,
+    "tongue_tip_coverage": 0.9927
+   },
+   {
+    "z_mm": 0.8,
+    "model_tip_y": -25.7,
+    "extruded_tip_y": -25.688,
+    "gap_mm": 0.012,
+    "tongue_tip_coverage": 0.9891
+   },
+   {
+    "z_mm": 1.0,
+    "model_tip_y": -25.201,
+    "extruded_tip_y": -25.203,
+    "gap_mm": -0.002,
+    "tongue_tip_coverage": 0.9931
+   },
+   {
+    "z_mm": 1.2,
+    "model_tip_y": -24.201,
+    "extruded_tip_y": -24.203,
+    "gap_mm": -0.003,
+    "tongue_tip_coverage": 0.9942
+   }
+  ],
+  "threemf_3_extruders": {
+   "exit_code": 0,
+   "tools": [
+    "T0",
+    "T1",
+    "T2"
+   ],
+   "tool_changes": 147,
+   "estimated_time": "1h 11m 35s"
+  }
+ },
+ "exportacao": {
+  "vox_mm": 0.05,
+  "target_faces": 800000,
+  "region_vox_mm": 0.08,
+  "region_dilation_mm": 0.06,
+  "model": {
+   "n_sprinkles": 466,
+   "hole_y": 8.25,
+   "y_tip": -25.700000000000003,
+   "cup_bottom_y": -12.700000000000001
+  },
+  "dense_faces": 2928266,
+  "dropped_inner_shells": {
+   "count": 35,
+   "faces": 304
+  },
+  "cut_specks_dropped": {
+   "count": 0,
+   "volume_mm3": 0.0
+  },
+  "self_intersection_repair": [
+   {
+    "self_intersecting_faces": 4,
+    "faces_removed": 132,
+    "faces_after": 571700
+   }
+  ],
+  "hausdorff_mm": {
+   "max": 0.010429262183606625,
+   "mean": 0.00026804409571923316,
+   "rms": 0.0004833773127757013
+  },
+  "solid": {
+   "name": "solid",
+   "faces": 571700,
+   "vertices": 285810,
+   "watertight": true,
+   "winding": true,
+   "volume_mm3": 6785.247153439879,
+   "area_mm2": 2694.987662829062,
+   "bbox_min": [
+    -15.5774,
+    -25.7002,
+    0.0
+   ],
+   "bbox_max": [
+    15.7274,
+    14.6977,
+    15.7266
+   ],
+   "manifold3d_status": "No error",
+   "genus": 21,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "boundary_edges": 0,
+   "shells": 1,
+   "self_intersecting_faces": 0
+  },
+  "region_faces": {
+   "granulado": 450000,
+   "forminha": 150000
+  },
+  "parts": {
+   "massa": {
+    "name": "massa",
+    "faces": 270096,
+    "vertices": 135034,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 4850.649288835288,
+    "area_mm2": 1968.7211776711322,
+    "bbox_min": [
+     -14.9448,
+     -11.0273,
+     -0.0003
+    ],
+    "bbox_max": [
+     15.1191,
+     13.777,
+     15.0168
+    ],
+    "manifold3d_status": "No error",
+    "genus": 8,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 2,
+    "label": "Massa do brigadeiro",
+    "dropped_sliver_shells": 7
+   },
+   "granulado": {
+    "name": "granulado",
+    "faces": 571380,
+    "vertices": 285444,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 842.9378243646105,
+    "area_mm2": 2177.00864360133,
+    "bbox_min": [
+     -14.9283,
+     -12.0934,
+     -0.0004
+    ],
+    "bbox_max": [
+     15.0717,
+     14.6977,
+     15.053
+    ],
+    "manifold3d_status": "No error",
+    "genus": 124,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 17,
+    "label": "Granulado",
+    "dropped_sliver_shells": 0
+   },
+   "forminha": {
+    "name": "forminha",
+    "faces": 223394,
+    "vertices": 111709,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 1091.651070230139,
+    "area_mm2": 1705.107424040394,
+    "bbox_min": [
+     -15.5774,
+     -25.7001,
+     -0.0004
+    ],
+    "bbox_max": [
+     15.7274,
+     -1.4396,
+     15.7266
+    ],
+    "manifold3d_status": "No error",
+    "genus": -5,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 12,
+    "label": "Forminha e ponta abridora",
+    "dropped_sliver_shells": 10
+   }
+  },
+  "parts_volume_sum_mm3": 6785.238183430038,
+  "solid_volume_mm3": 6785.247153439879,
+  "partition_volume_error_mm3": -0.008970009841505089,
+  "seconds": 138.3
+ },
+ "visualizador": {
+  "teste_local_playwright": "carregou em 1,9-2,4 s (celular 400x860 tema escuro e desktop 1280x860 tema claro), sem erros no console, sem rolagem horizontal; botões Colorido/Uma cor, Granulado/Corte/Perfil e Girar conferidos",
+  "modelo_json_bytes": 4043059
+ }
+}

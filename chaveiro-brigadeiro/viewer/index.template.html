@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaveiro brigadeiro 3D</title>
+<meta name="claude:search" content="Visualizador 3D interativo de um chaveiro impresso em 3D com a forma de um brigadeiro cortado ao meio: de um lado o granulado e a forminha dourada, do outro o corte com a massa de chocolate. Uma ponta fina sai da forminha e serve de abridor de lacre de latinha. Gire, vire para ver o corte, troque entre colorido e uma cor, e veja as medidas, o modo de usar e as dicas de impressão. Lembra a vitrine de uma doceria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7e3e4,#1d130e);--ink:light-dark(#3a2116,#f6e2e2);--mute:light-dark(#6e4f45,#c9aea9);
+--panel:light-dark(#fff7f6,#2a1c15);--line:light-dark(#e6c7c8,#3d2a20);
+--choc:light-dark(#5a3322,#e9b9a2);--gold:light-dark(#a87a1f,#e3bd62);
+--stage0:light-dark(#fff3f2,#4a3127);--stage1:light-dark(#ecc5c7,#140d09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:600 clamp(32px,6vw,50px)/1.05 Fredoka,Nunito,system-ui,sans-serif;margin:0;color:var(--choc)}
+header p{margin:0;color:var(--mute)}
+#stage{position:relative;height:min(72vh,860px);height:min(72svh,860px);min-height:420px;
+background:radial-gradient(ellipse 80% 75% at 50% 56%,var(--stage0),var(--stage1));overflow:hidden;touch-action:none}
+#c{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:16px}
+#load .bar{width:min(320px,70vw);height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+#hint{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:14px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+#tools{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px max(3vw,12px) 16px}
+.seg{display:flex;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+button{font:600 15px/1 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;min-height:44px;padding:0 16px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--choc);color:var(--panel)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+main{padding:28px max(4vw,16px) 48px;max-width:1240px;margin:0 auto;display:grid;gap:40px}
+h2{font:600 26px/1.15 Fredoka,Nunito,system-ui,sans-serif;margin:0 0 14px;color:var(--choc)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px}
+.figs b{display:block;font:600 clamp(30px,5vw,42px)/1.05 Fredoka,Nunito,system-ui,sans-serif;color:var(--gold)}
+.figs span{color:var(--mute);font-size:15px}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 36px;align-items:center}
+.use svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:18px;border:1px solid var(--line)}
+.use svg text{font:600 15px Nunito,system-ui,sans-serif;fill:var(--ink)}
+.use svg .m{fill:var(--mute);font-weight:400}
+ol{margin:0;padding-left:1.25em;display:grid;gap:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px}
+ul.sw{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.sw li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center}
+ul.sw i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+ul.sw small{color:var(--mute);font-size:14px}
+.files{display:grid;gap:10px}
+.files div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.files code{font:700 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.files span{color:var(--mute);font-size:15px;grid-column:1/-1}
+.files em{font-style:normal;color:var(--mute);font-size:14px;text-align:end}
+footer{padding:0 max(4vw,16px) 36px;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){#load .bar i,#hint{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Chaveiro brigadeiro</h1>
+<p>Meio brigadeiro, cortado ao meio · abridor de lacre de latinha · {{BALL}} cm, tamanho real</p>
+</header>
+
+<section id="stage" aria-label="Visualizador 3D do chaveiro">
+<canvas id="c" tabindex="0" aria-label="Modelo 3D: arraste para girar, use a pinça ou a roda do mouse para aproximar"></canvas>
+<div id="hint">Arraste para girar · pinça para aproximar</div>
+<div id="load" role="status"><div>Carregando o modelo 3D…</div><div class="bar"><i id="pb"></i></div><div id="pt">0 MB recebidos</div></div>
+<div id="tools">
+<div class="seg" role="group" aria-label="Cores">
+<button id="b-color" aria-pressed="true">Colorido</button><button id="b-mono" aria-pressed="false">Uma cor</button>
+</div>
+<div class="seg" role="group" aria-label="Lados">
+<button id="v-top" aria-pressed="true">Granulado</button><button id="v-cut" aria-pressed="false">Corte</button><button id="v-side" aria-pressed="false">Perfil</button>
+</div>
+<div class="seg"><button id="b-spin" aria-pressed="true">Girar</button></div>
+</div>
+</section>
+
+<main>
+<section>
+<h2>Medidas impressas</h2>
+<div class="figs">
+<div><b>{{SIZE_XY}}</b><span>largura × comprimento, em mm</span></div>
+<div><b>{{SIZE_Z}} mm</b><span>espessura (o brigadeiro é uma meia esfera)</span></div>
+<div><b>{{TIP}} mm</b><span>espessura da ponta abridora, que entra sob o lacre</span></div>
+<div><b>{{HOLE}} mm</b><span>furo para a argola do chaveiro</span></div>
+</div>
+</section>
+
+<section class="use">
+<div>
+<h2>Como abrir a latinha</h2>
+<ol>
+<li>Encaixe a ponta fina sob a ponta do anel do lacre, com a face lisa do chaveiro para baixo.</li>
+<li>Apoie a face lisa na borda da lata: ela vira o ponto de apoio da alavanca.</li>
+<li>Empurre o brigadeiro para baixo. A ponta sobe, levanta o anel e o lacre abre, sem forçar a unha.</li>
+</ol>
+</div>
+<svg viewBox="0 0 520 300" role="img" aria-label="Desenho em corte: a ponta do chaveiro entra sob o anel do lacre e a borda da lata serve de apoio">
+<path d="M40 214 H120 Q132 214 134 200 V150 Q134 136 148 136 Q162 136 162 150 V205 Q164 228 190 228 H500" fill="none" stroke="var(--mute)" stroke-width="6" stroke-linecap="round"/>
+<text x="150" y="122" text-anchor="middle" class="m">borda</text>
+<text x="460" y="258" text-anchor="end" class="m">tampa da lata</text>
+<rect x="250" y="216" width="150" height="7" rx="3.5" fill="var(--gold)"/>
+<circle cx="372" cy="219" r="7" fill="var(--mute)"/>
+<text x="330" y="205" text-anchor="middle" class="m">anel do lacre</text>
+<polygon points="70,64 112,52 268,218 262,222" fill="var(--choc)"/>
+<ellipse cx="78" cy="58" rx="46" ry="36" transform="rotate(-38 78 58)" fill="var(--choc)" opacity=".9"/>
+<text x="30" y="30" class="m">chaveiro</text>
+<path d="M120 44 v-34" stroke="var(--ink)" stroke-width="4" marker-end="url(#ar)" transform="rotate(180 120 27)"/>
+<text x="138" y="40">empurre</text>
+<circle cx="150" cy="136" r="9" fill="none" stroke="var(--gold)" stroke-width="4"/>
+<text x="176" y="110">apoio</text>
+<path d="M268 196 v-34" stroke="var(--ink)" stroke-width="4" marker-end="url(#ar)"/>
+<text x="282" y="172">o lacre sobe</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+</svg>
+</section>
+
+<div class="cols">
+<section>
+<h2>Como imprimir</h2>
+<ol>
+<li>Face do corte para baixo, direto na mesa. Não precisa de suporte.</li>
+<li>PETG é o ideal (a ponta flexiona sem quebrar); PLA também funciona. Evite resina: é quebradiça para alavanca.</li>
+<li>Bico de 0,4 mm, camadas de 0,2 mm ou 0,16 mm, 3 paredes e 20% de preenchimento.</li>
+<li>Nas camadas de 0,2 mm a ponta sai com 4 camadas; não use "ironing" nem compensação exagerada de pé de elefante na primeira camada.</li>
+</ol>
+</section>
+<section>
+<h2>Cores do 3MF</h2>
+<ul class="sw" id="sw"></ul>
+<p style="color:var(--mute);font-size:15px;margin:14px 0 0">Para uma cor só, use o STL. O granulado e a forminha aparecem em relevo mesmo assim.</p>
+</section>
+</div>
+
+<section>
+<h2>Arquivos</h2>
+<div class="files" id="files"></div>
+</section>
+</main>
+<footer>Modelo original, criado por código (campos de distância assinada). Medidas da lata: tampa padrão 202 de latas de 350 ml.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const PARTS = {{PARTS_JSON}};
+const FILES = {{FILES_JSON}};
+const MODEL_BYTES = {{MODEL_BYTES}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('sw').innerHTML = PARTS.map(p =>
+  `<li><i style="background:${esc(p.hex)}"></i><span>${esc(p.label)}</span><small>filamento ${p.n}</small></li>`).join('');
+document.getElementById('files').innerHTML = FILES.map(f =>
+  `<div><code>${esc(f.name)}</code><em>${esc(f.size)}</em><span>${esc(f.what)}</span></div>`).join('');
+
+const canvas = document.getElementById('c');
+const stage = document.getElementById('stage');
+const load = document.getElementById('load');
+const pb = document.getElementById('pb'), pt = document.getElementById('pt');
+const mb = n => (n / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 1});
+
+function fail(msg) {
+  load.innerHTML = '';
+  const d = document.createElement('div');
+  d.textContent = msg;
+  load.appendChild(d);
+}
+
+if (!window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls) {
+  fail('Não foi possível carregar a biblioteca 3D. Verifique a conexão e recarregue a página.');
+} else {
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.7;   // ACES in three r147 already scales by 1/0.6
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.0005, 5);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.2;
+
+  const key = new THREE.DirectionalLight(0xfff0e0, 1.1);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 4;
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.0004;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xffe8f0, 0.35);
+  scene.add(rim);
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShadowMaterial({opacity: 0.2}));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const pivot = new THREE.Group();      // flips the keychain to show the cut face
+  scene.add(pivot);
+  let model = null, colored = new Map(), mono = null, ext = new THREE.Vector3(0.031, 0.016, 0.04);
+  let box0 = null, flip = 0, flipTo = 0;
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
+  resize();
+
+  function view(az, el) {
+    const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), th = tv * camera.aspect;
+    const r = 0.5 * Math.hypot(ext.x, ext.z);
+    const fit = Math.max(r / tv, r / th) * 1.25 + ext.y;
+    const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+    const tg = new THREE.Vector3(0, ext.y * 0.35, 0);
+    camera.position.set(tg.x + Math.sin(a) * Math.cos(e) * fit, tg.y + Math.sin(e) * fit, tg.z + Math.cos(a) * Math.cos(e) * fit);
+    controls.target.copy(tg);
+    controls.update();
+  }
+
+  function press(ids, on) { ids.forEach(id => document.getElementById(id).setAttribute('aria-pressed', String(id === on))); }
+
+  function setMono(m) {
+    if (!model) return;
+    model.traverse(o => { if (o.isMesh) o.material = m ? mono : colored.get(o); });
+    press(['b-color', 'b-mono'], m ? 'b-mono' : 'b-color');
+  }
+
+  document.getElementById('b-color').addEventListener('click', () => setMono(false));
+  document.getElementById('b-mono').addEventListener('click', () => setMono(true));
+  document.getElementById('v-top').addEventListener('click', () => { flipTo = 0; view(0, 58); press(['v-top', 'v-cut', 'v-side'], 'v-top'); });
+  document.getElementById('v-cut').addEventListener('click', () => { flipTo = Math.PI; view(0, 58); press(['v-top', 'v-cut', 'v-side'], 'v-cut'); });
+  document.getElementById('v-side').addEventListener('click', () => { flipTo = 0; view(90, 8); press(['v-top', 'v-cut', 'v-side'], 'v-side'); });
+  const spin = document.getElementById('b-spin');
+  spin.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    spin.setAttribute('aria-pressed', String(controls.autoRotate));
+  });
+  controls.addEventListener('start', () => { document.getElementById('hint').style.opacity = 0; });
+
+  async function fetchText(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = Number(res.headers.get('Content-Length')) || 0;
+    if (!res.body || !res.body.getReader) return res.text();
+    const reader = res.body.getReader();
+    const chunks = [];
+    let got = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      pt.textContent = total ? `${mb(got)} de ${mb(total)} MB` : `${mb(got)} MB recebidos`;
+      pb.style.width = (100 * Math.min(0.98, got / (total || MODEL_BYTES))).toFixed(1) + '%';
+    }
+    const buf = new Uint8Array(got);
+    let o = 0;
+    for (const c of chunks) { buf.set(c, o); o += c.length; }
+    return new TextDecoder().decode(buf);
+  }
+
+  function b64(s) {
+    const bin = atob(s);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  fetchText('{{MODEL_URL}}').then(txt => {
+    const data = JSON.parse(txt);
+    return new Promise((ok, ko) => new THREE.GLTFLoader().parse(b64(data.glb), '', ok, ko));
+  }).then(gltf => {
+    model = gltf.scene;
+    // hex colours are sRGB; three r147 works in linear space
+    mono = new THREE.MeshStandardMaterial({color: new THREE.Color(0x6b4430).convertSRGBToLinear(), roughness: 0.5, metalness: 0.0, envMapIntensity: 0.6});
+    model.traverse(o => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.material.envMapIntensity = o.material.metalness > 0.5 ? 1.2 : 0.6;
+        colored.set(o, o.material);
+      }
+    });
+    const box = new THREE.Box3().setFromObject(model);
+    const c = box.getCenter(new THREE.Vector3());
+    model.position.set(-c.x, -box.min.y, -c.z);       // centred, cut face on the floor
+    pivot.add(model);
+    box0 = new THREE.Box3().setFromObject(pivot);
+    ext = box0.getSize(new THREE.Vector3());
+    const size = ext.length();
+    floor.scale.setScalar(size * 2);
+    key.position.set(-size * 0.8, size * 1.5, size * 1.0);
+    key.target.position.set(0, 0, 0);
+    const sc = key.shadow.camera;
+    sc.left = sc.bottom = -size * 1.4; sc.right = sc.top = size * 1.4;
+    sc.near = size * 0.1; sc.far = size * 5;
+    sc.updateProjectionMatrix();
+    rim.position.set(size, size * 0.9, -size * 1.2);
+    controls.minDistance = size * 0.3;
+    controls.maxDistance = size * 4;
+    view(0, 58);
+    load.remove();
+  }).catch(err => fail('Não foi possível abrir o modelo 3D (' + err.message + ').'));
+
+  const corners = [];
+  renderer.setAnimationLoop(() => {
+    if (model && Math.abs(flipTo - flip) > 1e-4) {
+      flip += (flipTo - flip) * 0.14;
+      if (Math.abs(flipTo - flip) < 1e-3) flip = flipTo;
+      pivot.rotation.z = flip;
+      // keep the lowest point on the floor while turning over
+      let lo = Infinity;
+      for (let i = 0; i < 8; i++) {
+        const p = new THREE.Vector3(i & 1 ? box0.max.x : box0.min.x, i & 2 ? box0.max.y : box0.min.y, i & 4 ? box0.max.z : box0.min.z);
+        p.applyAxisAngle(new THREE.Vector3(0, 0, 1), flip);
+        lo = Math.min(lo, p.y);
+      }
+      pivot.position.y = -lo;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  });
+}
+}
+</script>
+</body>
+</html>
