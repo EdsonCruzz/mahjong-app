@@ -1,0 +1,403 @@
+{
+ "arquivos": {
+  "stl": {
+   "file": "cavaleiro_do_sol.stl",
+   "bytes": 32107084,
+   "header_starts_with_solid": false,
+   "triangles": 642140,
+   "size_consistent": true,
+   "watertight": true,
+   "winding": true,
+   "volume_mm3": 2756.128,
+   "bbox_mm": [
+    [
+     -16.135,
+     -12.493,
+     0.0
+    ],
+    [
+     12.492,
+     12.7,
+     36.102
+    ]
+   ],
+   "shells": 1,
+   "non_manifold_edges": 0,
+   "boundary_edges": 0,
+   "self_intersecting_faces": 0,
+   "admesh": [
+    "Number of facets                 : 642140               642140",
+    "Number of parts       :     1        Volume   :  2756.126465",
+    "Degenerate facets     :     0",
+    "Edges fixed           :     0",
+    "Facets removed        :     0",
+    "Facets added          :     0",
+    "Facets reversed       :     0",
+    "Backwards edges       :     0",
+    "Normals fixed         :    37"
+   ]
+  },
+  "threemf": {
+   "file": "cavaleiro_do_sol.3mf",
+   "bytes": 8561561,
+   "zip_entries": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "3D/3dmodel.model",
+    "Metadata/thumbnail.png"
+   ],
+   "zip_crc_ok": true,
+   "lib3mf_strict_warnings": [],
+   "mesh_objects": [
+    {
+     "name": "Aco (armadura, elmo, lamina)",
+     "triangles": 242506,
+     "vertices": 121263,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 1
+    },
+    {
+     "name": "Dourado (emblema, rebites, guarda)",
+     "triangles": 41744,
+     "vertices": 20936,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 2
+    },
+    {
+     "name": "Capa (tecido vermelho)",
+     "triangles": 178250,
+     "vertices": 89101,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 3
+    },
+    {
+     "name": "Campo do escudo (azul)",
+     "triangles": 15092,
+     "vertices": 7552,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 4
+    },
+    {
+     "name": "Couro (cinto, empunhadura, tiras)",
+     "triangles": 37238,
+     "vertices": 18609,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 5
+    },
+    {
+     "name": "Base (pedras)",
+     "triangles": 153684,
+     "vertices": 76846,
+     "manifold_and_oriented": true,
+     "pid": 1,
+     "prop_id": 6
+    }
+   ],
+   "base_materials": [
+    {
+     "name": "Aco (armadura, elmo, lamina)",
+     "color": "#A8ADB5"
+    },
+    {
+     "name": "Dourado (emblema, rebites, guarda)",
+     "color": "#D4A940"
+    },
+    {
+     "name": "Capa (tecido vermelho)",
+     "color": "#7A1218"
+    },
+    {
+     "name": "Campo do escudo (azul)",
+     "color": "#1C366B"
+    },
+    {
+     "name": "Couro (cinto, empunhadura, tiras)",
+     "color": "#5C3A23"
+    },
+    {
+     "name": "Base (pedras)",
+     "color": "#6E6B66"
+    }
+   ],
+   "build_items": [
+    {
+     "object": 8
+    }
+   ],
+   "has_thumbnail": true,
+   "parts_all_watertight_trimesh": true,
+   "parts_volume_sum_mm3": 2756.127,
+   "parts_vs_stl_volume_diff_mm3": -0.001
+  },
+  "glb": {
+   "file": "cavaleiro_do_sol.glb",
+   "bytes": 8249512,
+   "meshes": 6,
+   "triangles": 259993,
+   "materials": [
+    "steel",
+    "gold",
+    "cloak",
+    "shield_paint",
+    "leather",
+    "stone"
+   ],
+   "extent_m": [
+    0.02863,
+    0.0361,
+    0.02519
+   ]
+  },
+  "usdz": {
+   "file": "cavaleiro_do_sol.usdz",
+   "bytes": 4570325,
+   "meshes": 6,
+   "triangles": 259993,
+   "up_axis": "Y",
+   "meters_per_unit": 0.01,
+   "size_units": [
+    2.863,
+    3.61,
+    2.519
+   ]
+  }
+ },
+ "exportacao": {
+  "vox_cm": 0.28,
+  "vox_mm": 0.04883720930232559,
+  "target_faces": 715000,
+  "region_vox_cm": 0.32,
+  "region_dilation_cm": 0.5,
+  "dense_faces": 3991622,
+  "dropped_inner_shells": {
+   "count": 42,
+   "faces": 368
+  },
+  "hausdorff_mm": {
+   "max": 0.011041021905839443,
+   "mean": 0.0003357002278789878,
+   "rms": 0.0005918386741541326
+  },
+  "solid": {
+   "name": "solid",
+   "faces": 642140,
+   "vertices": 320982,
+   "watertight": true,
+   "winding": true,
+   "volume_mm3": 2756.128182318918,
+   "area_mm2": 3488.847053152267,
+   "bbox_min": [
+    -16.1349,
+    -12.4925,
+    0.0
+   ],
+   "bbox_max": [
+    12.4924,
+    12.6999,
+    36.1024
+   ],
+   "manifold3d_status": "No error",
+   "genus": 45,
+   "non_manifold_edges": 0,
+   "non_manifold_vertices": 0,
+   "boundary_edges": 0,
+   "shells": 1,
+   "self_intersecting_faces": 0
+  },
+  "parts": {
+   "gold": {
+    "name": "gold",
+    "faces": 41744,
+    "vertices": 20936,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 15.242211357044878,
+    "area_mm2": 109.40978246858955,
+    "bbox_min": [
+     -7.1948,
+     -7.1054,
+     10.8885
+    ],
+    "bbox_max": [
+     5.1324,
+     3.0698,
+     33.5583
+    ],
+    "manifold3d_status": "No error",
+    "genus": -31,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 41,
+    "label": "Dourado (emblema, rebites, guarda)",
+    "dropped_sliver_shells": 0
+   },
+   "leather": {
+    "name": "leather",
+    "faces": 37238,
+    "vertices": 18609,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 71.89475806858582,
+    "area_mm2": 293.52770200514414,
+    "bbox_min": [
+     -6.3943,
+     -5.8621,
+     19.2641
+    ],
+    "bbox_max": [
+     5.0215,
+     2.891,
+     30.9459
+    ],
+    "manifold3d_status": "No error",
+    "genus": 6,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 3,
+    "label": "Couro (cinto, empunhadura, tiras)",
+    "dropped_sliver_shells": 0
+   },
+   "shield_paint": {
+    "name": "shield_paint",
+    "faces": 15092,
+    "vertices": 7552,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 19.459708653023952,
+    "area_mm2": 154.25154119649025,
+    "bbox_min": [
+     -4.6735,
+     -6.2985,
+     19.73
+    ],
+    "bbox_max": [
+     4.7357,
+     -3.1805,
+     30.6414
+    ],
+    "manifold3d_status": "No error",
+    "genus": -2,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 4,
+    "label": "Campo do escudo (azul)",
+    "dropped_sliver_shells": 4
+   },
+   "cloak": {
+    "name": "cloak",
+    "faces": 178250,
+    "vertices": 89101,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 293.92316512172255,
+    "area_mm2": 1080.954427430171,
+    "bbox_min": [
+     -8.1686,
+     -3.2623,
+     4.2097
+    ],
+    "bbox_max": [
+     7.4328,
+     12.6999,
+     30.2133
+    ],
+    "manifold3d_status": "No error",
+    "genus": 13,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 1,
+    "label": "Capa (tecido vermelho)",
+    "dropped_sliver_shells": 5
+   },
+   "stone": {
+    "name": "stone",
+    "faces": 153684,
+    "vertices": 76846,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 1688.0882348292896,
+    "area_mm2": 1343.64140066375,
+    "bbox_min": [
+     -12.4925,
+     -12.4925,
+     -0.0001
+    ],
+    "bbox_max": [
+     12.4923,
+     12.4925,
+     4.7302
+    ],
+    "manifold3d_status": "No error",
+    "genus": -1,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 2,
+    "label": "Base (pedras)",
+    "dropped_sliver_shells": 0
+   },
+   "steel": {
+    "name": "steel",
+    "faces": 242506,
+    "vertices": 121263,
+    "watertight": true,
+    "winding": true,
+    "volume_mm3": 667.5188874381288,
+    "area_mm2": 1060.4498165527837,
+    "bbox_min": [
+     -16.1349,
+     -8.8367,
+     3.3844
+    ],
+    "bbox_max": [
+     9.4225,
+     6.5324,
+     36.1024
+    ],
+    "manifold3d_status": "No error",
+    "genus": -4,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "boundary_edges": 0,
+    "shells": 14,
+    "label": "Aco (armadura, elmo, lamina)",
+    "dropped_sliver_shells": 7
+   }
+  },
+  "parts_volume_sum_mm3": 2756.126965467796,
+  "solid_volume_mm3": 2756.128182318918,
+  "partition_volume_error_mm3": -0.0012168511220806977,
+  "seconds": 155.4
+ },
+ "fatiamento_prusaslicer": {
+  "prusaslicer_version": "2.7.2",
+  "stl_info": "manifold = yes, number_of_parts = 1, volume = 2756.13 mm3",
+  "fdm_test": {
+   "nozzle_mm": 0.2,
+   "layer_mm": 0.08,
+   "supports": "auto",
+   "result": "ok",
+   "filament_m": 1.219,
+   "estimated_time": "2h 18m 50s"
+  },
+  "sla_test": {
+   "printer": "SL1 (perfil padrao)",
+   "layer_mm": 0.05,
+   "supports": true,
+   "pad": true,
+   "result": "ok",
+   "layers": 857,
+   "resin_ml": 5.38,
+   "estimated_time": "3h 38m"
+  }
+ }
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cavaleiro do Sol 3D</title>
+<meta name="claude:search" content="Visualizador 3D interativo de uma miniatura original de RPG: um cavaleiro em armadura de placas com capa vermelha, espada longa e escudo azul com um sol dourado, sobre uma base redonda de pedras. Gire, aproxime e alterne entre a versão pintada e a versão em resina cinza, com medidas, guia de cores e dicas de impressão 3D. Parecido com a vitrine de uma loja de miniaturas de jogos de mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ecebe7,#14161a);--ink:light-dark(#17181b,#eceae6);--mute:light-dark(#55585e,#a7aab0);
+--panel:light-dark(#ffffff,#1d2026);--line:light-dark(#d6d3cc,#2c3038);
+--red:light-dark(#9b1b22,#e0525a);--gold:light-dark(#8a6a1c,#e2bd5c);
+--stage0:light-dark(#f6f5f2,#3a3f48);--stage1:light-dark(#c9c6bf,#111317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 Cinzel,Georgia,serif;margin:0;letter-spacing:.01em}
+header p{margin:0;color:var(--mute)}
+#stage{position:relative;height:min(76vh,880px);height:min(76svh,880px);min-height:420px;
+background:radial-gradient(ellipse 80% 75% at 50% 58%,var(--stage0),var(--stage1));overflow:hidden;touch-action:none}
+#c{display:block;width:100%;height:100%;outline:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:16px;color:var(--ink)}
+#load .bar{width:min(320px,70vw);height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s}
+#hint{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:14px;color:var(--mute);pointer-events:none}
+#tools{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px max(3vw,12px) 16px}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:0;min-height:44px;padding:0 16px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+main{padding:28px max(4vw,16px) 48px;max-width:1240px;margin:0 auto;display:grid;gap:36px}
+h2{font:700 24px/1.15 Cinzel,Georgia,serif;margin:0 0 14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px}
+.figs b{display:block;font:600 clamp(30px,5vw,42px)/1.05 Inter,system-ui,sans-serif;color:var(--red)}
+.figs span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px}
+ul.sw{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.sw li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center}
+ul.sw i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+ul.sw small{color:var(--mute);font-size:14px}
+ol.tips{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.files{display:grid;gap:10px}
+.files div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.files code{font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.files span{color:var(--mute);font-size:15px;grid-column:1/-1}
+.files em{font-style:normal;color:var(--mute);font-size:14px;text-align:end}
+footer{padding:0 max(4vw,16px) 36px;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){#load .bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Cavaleiro do Sol</h1>
+<p>Miniatura original de RPG · escala 28–32 mm · base de 25 mm</p>
+</header>
+
+<section id="stage" aria-label="Visualizador 3D da miniatura">
+<canvas id="c" tabindex="0" aria-label="Modelo 3D: arraste para girar, use a pinça ou a roda do mouse para aproximar"></canvas>
+<div id="hint">Arraste para girar · pinça para aproximar</div>
+<div id="load" role="status"><div>Carregando o modelo 3D…</div><div class="bar"><i id="pb"></i></div><div id="pt">0 MB recebidos</div></div>
+<div id="tools">
+<div class="seg" role="group" aria-label="Acabamento">
+<button id="b-paint" aria-pressed="true">Pintado</button><button id="b-resin" aria-pressed="false">Resina</button>
+</div>
+<div class="seg" role="group" aria-label="Vistas">
+<button id="v-front">Frente</button><button id="v-side">Lado</button><button id="v-back">Costas</button>
+</div>
+<div class="seg"><button id="b-spin" aria-pressed="true">Girar</button></div>
+</div>
+</section>
+
+<main>
+<section>
+<h2>Medidas impressas</h2>
+<div class="figs">
+<div><b>{{EYE}} mm</b><span>da sola aos olhos (escala heroica 28–32 mm)</span></div>
+<div><b>{{HEIGHT}} mm</b><span>altura total, do fundo da base ao topo do elmo</span></div>
+<div><b>25 mm</b><span>base redonda, {{BASE_H}} mm de altura</span></div>
+<div><b>{{TRIS}}</b><span>triângulos no STL, sólido único e fechado</span></div>
+</div>
+</section>
+
+<div class="cols">
+<section>
+<h2>Cores e peças do 3MF</h2>
+<ul class="sw" id="sw"></ul>
+</section>
+<section>
+<h2>Dicas de impressão</h2>
+<ol class="tips">
+<li><b>Resina (recomendado):</b> camadas de 0,03–0,05 mm, peça inclinada a 30–45° com suportes finos nas costas da capa e no braço da espada.</li>
+<li><b>FDM:</b> bico de 0,2 mm e camadas de 0,08 mm, ou aumente a escala para 150–200% com bico de 0,4 mm.</li>
+<li>A peça mais fina é a lâmina (núcleo de ~0,87 mm, gume de ~0,33 mm); manuseie com cuidado depois da cura.</li>
+<li>No 3MF as cores já vêm separadas em peças; no PrusaSlicer elas também chegam pintadas (filamentos 1 a 6).</li>
+</ol>
+</section>
+</div>
+
+<section>
+<h2>Arquivos</h2>
+<div class="files" id="files"></div>
+</section>
+</main>
+<footer>Personagem e modelo originais, criados por código (campos de distância assinada), sem uso de marcas ou personagens de terceiros.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const PARTS = {{PARTS_JSON}};
+const FILES = {{FILES_JSON}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('sw').innerHTML = PARTS.map(p =>
+  `<li><i style="background:${esc(p.hex)}"></i><span>${esc(p.label)}</span><small>filamento ${p.n}</small></li>`).join('');
+document.getElementById('files').innerHTML = FILES.map(f =>
+  `<div><code>${esc(f.name)}</code><em>${esc(f.size)}</em><span>${esc(f.what)}</span></div>`).join('');
+
+const canvas = document.getElementById('c');
+const stage = document.getElementById('stage');
+const load = document.getElementById('load');
+const pb = document.getElementById('pb'), pt = document.getElementById('pt');
+const mb = n => (n / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 1});
+
+function fail(msg) {
+  load.innerHTML = '';
+  const d = document.createElement('div');
+  d.textContent = msg;
+  load.appendChild(d);
+}
+
+if (!window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls) {
+  fail('Não foi possível carregar a biblioteca 3D. Verifique a conexão e recarregue a página.');
+} else {
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.92;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.0005, 5);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.2;
+  controls.enablePan = true;
+
+  const key = new THREE.DirectionalLight(0xfff2e0, 1.15);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 4;
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.0004;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 0.55);
+  scene.add(rim);
+
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShadowMaterial({opacity: 0.22}));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  let model = null, painted = new Map(), resin = null, size = 0.04, center = new THREE.Vector3();
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
+  resize();
+
+  let ext = new THREE.Vector3(0.03, 0.036, 0.025);
+  function view(az, el) {
+    // fit the figure's height and its widest horizontal extent in both field-of-view directions
+    const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), th = tv * camera.aspect;
+    const w = Math.hypot(ext.x, ext.z) * 0.82, h = ext.y;
+    const fit = Math.max(h * 0.5 / tv, w * 0.5 / th) * 1.2 + w * 0.35;
+    const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+    const tg = center.clone();
+    tg.y -= h * 0.07;                       // keep the base clear of the buttons
+    camera.position.set(tg.x + Math.sin(a) * Math.cos(e) * fit, tg.y + Math.sin(e) * fit, tg.z + Math.cos(a) * Math.cos(e) * fit);
+    controls.target.copy(tg);
+    controls.update();
+  }
+
+  function setMode(r) {
+    if (!model) return;
+    model.traverse(o => { if (o.isMesh) o.material = r ? resin : painted.get(o); });
+    document.getElementById('b-paint').setAttribute('aria-pressed', String(!r));
+    document.getElementById('b-resin').setAttribute('aria-pressed', String(r));
+  }
+
+  document.getElementById('b-paint').addEventListener('click', () => setMode(false));
+  document.getElementById('b-resin').addEventListener('click', () => setMode(true));
+  document.getElementById('v-front').addEventListener('click', () => view(-28, 12));
+  document.getElementById('v-side').addEventListener('click', () => view(-95, 8));
+  document.getElementById('v-back').addEventListener('click', () => view(160, 16));
+  const spin = document.getElementById('b-spin');
+  spin.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    spin.setAttribute('aria-pressed', String(controls.autoRotate));
+  });
+  controls.addEventListener('start', () => { document.getElementById('hint').style.opacity = 0; });
+
+  async function fetchModel(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = Number(res.headers.get('Content-Length')) || 0;
+    if (!res.body || !res.body.getReader) return res.arrayBuffer();
+    const reader = res.body.getReader();
+    const chunks = [];
+    let got = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      got += value.length;
+      pt.textContent = total ? `${mb(got)} de ${mb(total)} MB` : `${mb(got)} MB recebidos`;
+      pb.style.width = total ? (100 * got / total).toFixed(1) + '%' : Math.min(95, 100 * got / {{GLB_BYTES}}).toFixed(1) + '%';
+    }
+    const buf = new Uint8Array(got);
+    let o = 0;
+    for (const c of chunks) { buf.set(c, o); o += c.length; }
+    return buf.buffer;
+  }
+
+  fetchModel('{{GLB_URL}}').then(buf => new Promise((ok, ko) =>
+    new THREE.GLTFLoader().parse(buf, '', ok, ko))).then(gltf => {
+    model = gltf.scene;
+    resin = new THREE.MeshStandardMaterial({color: 0x74777e, roughness: 0.55, metalness: 0.0, envMapIntensity: 0.75});
+    model.traverse(o => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.material.envMapIntensity = 0.75;
+        painted.set(o, o.material);
+      }
+    });
+    scene.add(model);
+    const box = new THREE.Box3().setFromObject(model);
+    box.getCenter(center);
+    ext = box.getSize(new THREE.Vector3());
+    size = ext.length();
+    floor.position.y = box.min.y + 0.00002;
+    floor.scale.setScalar(size * 2);
+    key.position.set(center.x - size * 0.9, center.y + size * 1.4, center.z + size * 1.1);
+    key.target.position.copy(center);
+    const sc = key.shadow.camera;
+    sc.left = sc.bottom = -size * 1.6; sc.right = sc.top = size * 1.6;
+    sc.near = size * 0.1; sc.far = size * 5;
+    sc.updateProjectionMatrix();
+    rim.position.set(center.x + size, center.y + size * 0.8, center.z - size * 1.2);
+    controls.minDistance = size * 0.25;
+    controls.maxDistance = size * 4;
+    view(-28, 12);
+    load.remove();
+  }).catch(err => fail('Não foi possível abrir o modelo 3D (' + err.message + ').'));
+
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, camera);
+  });
+}
+}
+</script>
+</body>
+</html>
